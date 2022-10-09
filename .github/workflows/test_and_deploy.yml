@@ -12,6 +12,9 @@ on:
 # - "*"
 # - "!README.md" <-- don't rebuild on doc change
 
+permissions:
+  contents: read
+
 # Cancel in-progress runs for the same branch/PR to save CI minutes.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
