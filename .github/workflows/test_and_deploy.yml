@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pipx run codespell --ignore-words-list=dependees,ned
+      - run: pipx run codespell --ignore-words-list=ned
 
   python-lint:
     name: Lint Python code with ruff
