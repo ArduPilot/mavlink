@@ -90,7 +90,7 @@ void receive_some(int socket_fd, struct sockaddr_in* src_addr, socklen_t* src_ad
             printf("recvfrom error: %s\n", strerror(errno));
         }
         return;
-    } 
+    }
 
     *src_addr_set = true;
 
