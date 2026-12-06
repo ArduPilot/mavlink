@@ -183,6 +183,16 @@
       <field type="uint8_t" name="mission_type" enum="MAV_MISSION_TYPE">Mission type.</field>
       <field type="uint32_t" name="checksum">CRC32 checksum of current plan for specified type.</field>
     </message>
+    <message id="346" name="PARAM_UNSET">
+      <wip since="2026-12"/>
+      <!-- This message is work-in-progress and it can therefore change. It should NOT be used in stable production environments. -->
+      <description>Unset a parameter value. The parameter should start to track its default value instead of any user-set value.
+        The receiving component should acknowledge by broadcasting PARAM_VALUE with the parameter's resulting value, or respond with PARAM_ERROR if the parameter does not exist or may not be changed.
+      </description>
+      <field type="uint8_t" name="target_system">System ID</field>
+      <field type="uint8_t" name="target_component">Component ID</field>
+      <field type="char[16]" name="param_id">Onboard parameter id, terminated by NULL if the length is less than 16 human-readable chars and WITHOUT null termination (NULL) byte if the length is exactly 16 chars - applications have to provide 16+1 bytes storage if the ID is stored as string. Encoded as 7-bit ASCII.</field>
+    </message>
     <message id="435" name="AVAILABLE_MODES">
       <description>Get information about a particular flight modes.
         The message can be enumerated or requested for a particular mode using MAV_CMD_REQUEST_MESSAGE.
